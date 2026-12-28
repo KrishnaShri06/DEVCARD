@@ -1,0 +1,33 @@
+:root { --bg:#eef2f6; --panel:#fff; --ink:#17202b; --muted:#586575; --line:#d3dbe4; --accent:#1f5fbf; --on:#fff; color-scheme: light dark; }
+@media (prefers-color-scheme: dark) {
+  :root { --bg:#111a25; --panel:#192433; --ink:#e6edf5; --muted:#9aabbd; --line:#2c3a4d; --accent:#7fb2ee; --on:#0d1622; }
+}
+* { box-sizing: border-box; margin: 0; padding: 0; }
+body { background: var(--bg); color: var(--ink); font: 16px/1.5 system-ui, sans-serif; padding: 2rem 1rem; }
+main { max-width: 760px; margin: auto; }
+h1 { font-size: 2.5rem; color: var(--accent); }
+h3 { margin-bottom: 1rem; }
+a { color: var(--accent); }
+.lead, #bio, .desc, .meta, .counts { color: var(--muted); }
+.sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+form { display: flex; gap: .5rem; margin: 1.5rem 0 1rem; }
+input, button { font: inherit; padding: .75rem 1rem; border-radius: 8px; border: 1px solid var(--line); }
+input { flex: 1; min-width: 0; background: var(--panel); color: var(--ink); }
+button { background: var(--accent); color: var(--on); border: 0; cursor: pointer; font-weight: 600; }
+button:disabled { opacity: .6; cursor: wait; }
+#status.error { color: #d9534f; }
+#status.loading::before { content: ""; display: inline-block; width: 1em; height: 1em; margin-right: .5rem; vertical-align: -.15em; border: 2px solid var(--line); border-top-color: var(--accent); border-radius: 50%; animation: spin .8s linear infinite; }
+@keyframes spin { to { transform: rotate(360deg); } }
+section { background: var(--panel); border: 1px solid var(--line); border-radius: 12px; padding: 1.5rem; margin-top: 1rem; }
+.profile { display: flex; gap: 1.5rem; }
+#avatar { width: 112px; height: 112px; border-radius: 50%; }
+.counts { display: flex; flex-wrap: wrap; gap: 1rem; margin-top: .75rem; }
+.counts b { color: var(--ink); }
+.chart { display: flex; gap: 2rem; align-items: center; flex-wrap: wrap; }
+#donut { width: 160px; height: 160px; border-radius: 50%; -webkit-mask: radial-gradient(circle, transparent 48px, #000 49px); mask: radial-gradient(circle, transparent 48px, #000 49px); }
+ul { list-style: none; }
+.dot { display: inline-block; width: .75rem; height: .75rem; border-radius: 50%; margin-right: .5rem; }
+#repos li { padding: .9rem 0; border-top: 1px solid var(--line); overflow-wrap: anywhere; }
+.meta { font-size: .9rem; }
+@media (max-width: 520px) { .profile { flex-direction: column; } }
+@media (prefers-reduced-motion: reduce) { #status.loading::before { animation: none; } }
